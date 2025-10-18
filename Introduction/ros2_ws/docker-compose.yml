@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  ros2:
+    build: .
+    container_name: ros2_dev
+    image: my_ros2_env
+    tty: true
+    stdin_open: true
+    volumes:
+      # Mount local workspace for live development
+      - ./src:/root/ros2_ws/src
+    network_mode: host   # For ROS 2 networking
+    command: bash
